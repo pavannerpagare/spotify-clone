@@ -1,0 +1,42 @@
+/* Additional player utilities */
+.sleep-timer-button,
+.mute-button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--text-dim);
+    font: inherit;
+    cursor: pointer;
+    border-radius: 999px;
+}
+
+.sleep-timer-button {
+    white-space: nowrap;
+    font-size: 0.75rem;
+    padding: 0.35rem 0.55rem;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.sleep-timer-button:hover,
+.sleep-timer-button[aria-pressed="true"] {
+    color: var(--accent);
+    background: var(--panel-raised);
+}
+
+.mute-button {
+    font-size: 1rem;
+    padding: 0.25rem;
+}
+
+.sleep-timer-button:focus-visible,
+.mute-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .sleep-timer-button {
+        font-size: 0.65rem;
+        padding: 0.25rem;
+    }
+}

@@ -1,0 +1,26 @@
+html, body, #root {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #070707;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+}
+
+.sw-shell {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  border: 0;
+  background: #070707;
+}
