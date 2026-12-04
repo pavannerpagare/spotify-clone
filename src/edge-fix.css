@@ -1,29 +1,39 @@
-/* Eliminate the browser/viewport white edge around the application. */
+/* Final viewport reset: removes the thin white edge in browser screenshots. */
 html,
 body,
 #root {
-  width: 100% !important;
+  position: relative !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
   min-width: 0 !important;
-  height: 100% !important;
-  min-height: 100% !important;
   margin: 0 !important;
-  border: 0 !important;
   padding: 0 !important;
+  border: 0 !important;
   overflow: hidden !important;
   background: #070707 !important;
-  box-sizing: border-box;
+  box-sizing: border-box !important;
 }
 
 body {
-  outline: none !important;
+  position: fixed !important;
 }
 
 .sw-shell {
+  position: fixed !important;
+  inset: 0 !important;
   width: 100vw !important;
   max-width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100vh !important;
+  max-height: 100dvh !important;
   margin: 0 !important;
   border: 0 !important;
-  outline: 0 !important;
+  overflow: hidden !important;
   background: #070707 !important;
-  box-sizing: border-box;
 }
