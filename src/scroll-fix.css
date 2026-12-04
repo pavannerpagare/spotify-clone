@@ -1,41 +1,70 @@
-/* Use document scrolling for the catalog. The player stays fixed while the
-   sidebar remains sticky, avoiding nested-scroll issues in CSS grid layouts. */
+/* Force a real, visible vertical scroll area for the song catalog. Keep these
+   rules important so legacy/global styles cannot disable scrolling. */
 html,
 body,
 #root {
+  width: 100%;
+  min-width: 320px;
   min-height: 100%;
-  height: auto;
 }
 
 body {
-  overflow-x: hidden;
-  overflow-y: auto;
+  margin: 0;
+  overflow: hidden !important;
 }
 
 .sw-shell {
-  height: auto;
-  min-height: 100vh;
-  overflow: visible;
-  padding-bottom: 112px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  padding-bottom: 96px;
+  box-sizing: border-box;
+  overflow: hidden !important;
 }
 
 .sw-main {
-  height: auto;
-  min-height: calc(100vh - 120px);
-  overflow: visible;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: scroll !important;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #555 #171717;
+  padding-bottom: 36px;
+}
+
+.sw-main::-webkit-scrollbar {
+  width: 10px;
+}
+
+.sw-main::-webkit-scrollbar-track {
+  background: #171717;
+}
+
+.sw-main::-webkit-scrollbar-thumb {
+  border: 2px solid #171717;
+  border-radius: 999px;
+  background: #555;
+}
+
+.sw-main::-webkit-scrollbar-thumb:hover {
+  background: #777;
 }
 
 @media (max-width: 760px) {
   .sw-shell {
-    height: auto;
-    min-height: 100vh;
-    overflow: visible;
-    padding-bottom: 132px;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-bottom: 118px;
   }
 
   .sw-main {
-    height: auto;
-    min-height: calc(100vh - 128px);
-    overflow: visible;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-y: scroll !important;
   }
 }
