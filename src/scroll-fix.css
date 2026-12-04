@@ -1,0 +1,41 @@
+/* Use document scrolling for the catalog. The player stays fixed while the
+   sidebar remains sticky, avoiding nested-scroll issues in CSS grid layouts. */
+html,
+body,
+#root {
+  min-height: 100%;
+  height: auto;
+}
+
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.sw-shell {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+  padding-bottom: 112px;
+}
+
+.sw-main {
+  height: auto;
+  min-height: calc(100vh - 120px);
+  overflow: visible;
+}
+
+@media (max-width: 760px) {
+  .sw-shell {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    padding-bottom: 132px;
+  }
+
+  .sw-main {
+    height: auto;
+    min-height: calc(100vh - 128px);
+    overflow: visible;
+  }
+}

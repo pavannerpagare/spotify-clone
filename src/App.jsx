@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { libraryApi, useSession } from "./hooks/useLibrary.js";
 import { songs } from "./data/songs.js";
 import "./App.css";
+import "./scroll-fix.css";
 
 const emptyLibrary = { favorites: [], playlists: [], history: [] };
 const GUEST_LIBRARY_KEY = "soundwave_guest_library";
