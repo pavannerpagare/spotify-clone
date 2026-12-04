@@ -1,0 +1,29 @@
+/* Eliminate the browser/viewport white edge around the application. */
+html,
+body,
+#root {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #070707 !important;
+  box-sizing: border-box;
+}
+
+body {
+  outline: none !important;
+}
+
+.sw-shell {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: #070707 !important;
+  box-sizing: border-box;
+}
