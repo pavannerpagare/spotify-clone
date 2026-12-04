@@ -85,13 +85,6 @@ export default function App() {
 
   useEffect(() => {
     if (!currentSong || !audioRef.current) return;
-
-    if (currentSong.sourceUrl) {
-      setIsPlaying(false);
-      window.open(currentSong.sourceUrl, "_blank", "noopener,noreferrer");
-      return;
-    }
-
     audioRef.current.src = currentSong.audio;
     audioRef.current.play().then(() => setIsPlaying(true)).catch(() => {
       setIsPlaying(false);
@@ -212,10 +205,6 @@ export default function App() {
     const audio = audioRef.current;
     if (!audio) return;
     if (!currentSong) return playSong(songs[0]);
-    if (currentSong.sourceUrl) {
-      window.open(currentSong.sourceUrl, "_blank", "noopener,noreferrer");
-      return;
-    }
     if (audio.paused) audio.play().then(() => setIsPlaying(true)).catch(() => notify("Could not start playback."));
     else { audio.pause(); setIsPlaying(false); }
   };
@@ -229,49 +218,22 @@ export default function App() {
   return (
     <div className="sw-shell">
       <aside className="sw-sidebar">
-        <a className="sw-brand" href="#home" onClick={(event) => { event.preventDefault(); setView({ type: "all" }); }}>
-          <img src="/logo.png" alt="" /><span>Soundwave</span>
-        </a>
+        <a className="sw-brand" href="#home" onClick={(event) => { event.preventDefault(); setView({ type: "all" }); }}><img src="/logo.png" alt="" /><span>Soundwave</span></a>
         <label className="sw-search"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search songs or artists" aria-label="Search songs or artists" /></label>
-        <div className="sw-nav">
-          <button className={view.type === "all" ? "active" : ""} onClick={() => setView({ type: "all" })}>⌂ <span>Home</span></button>
-          <button className={view.type === "liked" ? "active" : ""} onClick={() => setView({ type: "liked" })}>♥ <span>Liked songs ({library.favorites.length})</span></button>
-        </div>
+        <div className="sw-nav"><button className={view.type === "all" ? "active" : ""} onClick={() => setView({ type: "all" })}>⌂ <span>Home</span></button><button className={view.type === "liked" ? "active" : ""} onClick={() => setView({ type: "liked" })}>♥ <span>Liked songs ({library.favorites.length})</span></button></div>
         <div className="sw-playlists-head"><span>Your playlists</span><button onClick={createPlaylist} aria-label="Create playlist">＋</button></div>
-        <div className="sw-playlists">
-          {library.playlists.map((playlist) => <div className="sw-playlist-row" key={playlist._id || playlist.id}>
-            <button onClick={() => setView({ type: "playlist", id: playlist._id || playlist.id })}>♫ <span>{playlist.name}</span></button>
-            <button className="sw-delete" onClick={() => removePlaylist(playlist)} aria-label={`Delete ${playlist.name}`}>×</button>
-          </div>)}
-          {!library.playlists.length && <p className="sw-muted">Your playlists will show up here.</p>}
-        </div>
-        <div className="sw-account">
-          {user ? <><span>Signed in as <strong>{user.name || user.email}</strong></span><button className="sw-secondary" onClick={logout}>Sign out</button></> : <><span>Sign in to sync your library between devices.</span><button className="sw-secondary" onClick={() => setAuthOpen(true)}>Sign in / Sign up</button></>}
-        </div>
+        <div className="sw-playlists">{library.playlists.map((playlist) => <div className="sw-playlist-row" key={playlist._id || playlist.id}><button onClick={() => setView({ type: "playlist", id: playlist._id || playlist.id })}>♫ <span>{playlist.name}</span></button><button className="sw-delete" onClick={() => removePlaylist(playlist)} aria-label={`Delete ${playlist.name}`}>×</button></div>)}{!library.playlists.length && <p className="sw-muted">Your playlists will show up here.</p>}</div>
+        <div className="sw-account">{user ? <><span>Signed in as <strong>{user.name || user.email}</strong></span><button className="sw-secondary" onClick={logout}>Sign out</button></> : <><span>Sign in to sync your library between devices.</span><button className="sw-secondary" onClick={() => setAuthOpen(true)}>Sign in / Sign up</button></>}</div>
       </aside>
 
       <main className="sw-main" id="home">
         <header className="sw-topbar"><div><span className="sw-eyebrow">YOUR MUSIC, YOUR WAY</span><h1>{heading}</h1></div><button className="sw-primary" onClick={createPlaylist}>＋ New playlist</button></header>
         {view.type === "all" && !query && <section className="sw-welcome"><div><span className="sw-eyebrow">SOUNDWAVE PLAYER</span><h2>Find your next repeat.</h2><p>Play a track, build a playlist, and make this library yours.</p></div><button className="sw-primary" onClick={() => playSong(songs[0])}>▶ Start listening</button></section>}
-        <section className="sw-catalog" aria-label={heading}>
-          {filteredSongs.map((song) => <article className="sw-card" key={song.id}>
-            <button className="sw-art-button" onClick={() => playSong(song)} aria-label={`Play ${song.title}`}><img src={song.image} alt={`${song.title} artwork`} /><span>▶</span></button>
-            <div className="sw-card-info"><h2>{song.title}</h2><p>{song.artist}</p></div>
-            <div className="sw-card-actions"><button onClick={() => toggleFavorite(song)} aria-label={library.favorites.includes(song.id) ? "Unlike song" : "Like song"} aria-pressed={library.favorites.includes(song.id)}>{library.favorites.includes(song.id) ? "♥ Liked" : "♡ Like"}</button><button onClick={() => addToPlaylist(song)}>＋ Playlist</button></div>
-          </article>)}
-          {!filteredSongs.length && <p className="sw-empty">No tracks match this view. Try another search or add some liked songs.</p>}
-        </section>
+        <section className="sw-catalog" aria-label={heading}>{filteredSongs.map((song) => <article className="sw-card" key={song.id}><button className="sw-art-button" onClick={() => playSong(song)} aria-label={`Play ${song.title}`}><img src={song.image} alt={`${song.title} artwork`} /><span>▶</span></button><div className="sw-card-info"><h2>{song.title}</h2><p>{song.artist}</p></div><div className="sw-card-actions"><button onClick={() => toggleFavorite(song)} aria-label={library.favorites.includes(song.id) ? "Unlike song" : "Like song"} aria-pressed={library.favorites.includes(song.id)}>{library.favorites.includes(song.id) ? "♥ Liked" : "♡ Like"}</button><button onClick={() => addToPlaylist(song)}>＋ Playlist</button></div></article>)}{!filteredSongs.length && <p className="sw-empty">No tracks match this view. Try another search or add some liked songs.</p>}</section>
         <footer className="sw-footer">Independent music-player portfolio project · Use audio you have permission to publish.</footer>
       </main>
 
-      <section className="sw-player" aria-label="Audio player">
-        <audio ref={audioRef} onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)} onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 0)} onEnded={() => isRepeat ? togglePlayback() : playNext()} />
-        <div className="sw-now-playing">{currentSong ? <img src={currentSong.image} alt="" /> : <div className="sw-art-placeholder">♫</div>}<div><strong>{currentSong?.title || "Choose a track"}</strong><span>{currentSong?.artist || "Soundwave"}</span></div></div>
-        <div className="sw-play-controls"><div className="sw-control-buttons"><button aria-pressed={isShuffle} onClick={() => setIsShuffle(!isShuffle)} title="Shuffle">⇄</button><button onClick={playPrevious} title="Previous track">|◀</button><button className="sw-play" onClick={togglePlayback} aria-label={isPlaying ? "Pause" : "Play"}>{isPlaying ? "Ⅱ" : "▶"}</button><button onClick={playNext} title="Next track">▶|</button><button aria-pressed={isRepeat} onClick={() => setIsRepeat(!isRepeat)} title="Repeat">↻</button></div>
-          <div className="sw-progress"><span>{formatTime(currentTime)}</span><input type="range" min="0" max={duration || 0} step="0.1" value={Math.min(currentTime, duration || 0)} onChange={(event) => { if (audioRef.current) audioRef.current.currentTime = Number(event.target.value); }} aria-label="Track progress" /><span>{formatTime(duration)}</span></div>
-        </div>
-        <label className="sw-volume">🔊<input type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => setVolume(Number(event.target.value))} aria-label="Volume" /></label>
-      </section>
+      <section className="sw-player" aria-label="Audio player"><audio ref={audioRef} onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)} onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 0)} onEnded={() => isRepeat ? togglePlayback() : playNext()} /><div className="sw-now-playing">{currentSong ? <img src={currentSong.image} alt="" /> : <div className="sw-art-placeholder">♫</div>}<div><strong>{currentSong?.title || "Choose a track"}</strong><span>{currentSong?.artist || "Soundwave"}</span></div></div><div className="sw-play-controls"><div className="sw-control-buttons"><button aria-pressed={isShuffle} onClick={() => setIsShuffle(!isShuffle)} title="Shuffle">⇄</button><button onClick={playPrevious} title="Previous track">|◀</button><button className="sw-play" onClick={togglePlayback} aria-label={isPlaying ? "Pause" : "Play"}>{isPlaying ? "Ⅱ" : "▶"}</button><button onClick={playNext} title="Next track">▶|</button><button aria-pressed={isRepeat} onClick={() => setIsRepeat(!isRepeat)} title="Repeat">↻</button></div><div className="sw-progress"><span>{formatTime(currentTime)}</span><input type="range" min="0" max={duration || 0} step="0.1" value={Math.min(currentTime, duration || 0)} onChange={(event) => { if (audioRef.current) audioRef.current.currentTime = Number(event.target.value); }} aria-label="Track progress" /><span>{formatTime(duration)}</span></div></div><label className="sw-volume">🔊<input type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => setVolume(Number(event.target.value))} aria-label="Volume" /></label></section>
 
       {authOpen && <div className="sw-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setAuthOpen(false); }}><section className="sw-auth" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button className="sw-modal-close" onClick={() => setAuthOpen(false)} aria-label="Close">×</button><span className="sw-eyebrow">YOUR LIBRARY, SYNCED</span><h2 id="auth-title">{authMode === "login" ? "Welcome back" : "Create your account"}</h2><p>Sign in to keep playlists and favorites with your account.</p><div className="sw-auth-tabs"><button className={authMode === "login" ? "selected" : ""} onClick={() => setAuthMode("login")}>Sign in</button><button className={authMode === "register" ? "selected" : ""} onClick={() => setAuthMode("register")}>Sign up</button></div><form onSubmit={submitAuth}>{authMode === "register" && <input name="name" placeholder="Name" maxLength="80" />}<input name="email" type="email" autoComplete="email" placeholder="Email" required /><input name="password" type="password" autoComplete={authMode === "login" ? "current-password" : "new-password"} minLength="6" placeholder="Password (6+ characters)" required /><button className="sw-primary" disabled={authBusy}>{authBusy ? "Please wait…" : authMode === "login" ? "Sign in" : "Create account"}</button></form></section></div>}
       {notice && <div className="sw-notice" role="status">{notice}</div>}
